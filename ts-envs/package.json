@@ -40,7 +40,7 @@
     "@type-challenges/utils": "*",
     "@types/node": "^26.6.5",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "*",
+    "@typescript-eslint/parser": "^8.72.1",
     "eslint": "*",
     "nodemon": "*",
     "rimraf": "*",
