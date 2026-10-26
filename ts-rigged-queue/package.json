@@ -34,7 +34,7 @@
     "src/index.ts"
   ],
   "devDependencies": {
-    "@types/node": "^20.2.1",
+    "@types/node": "^26.6.5",
     "rimraf": "^5",
     "tsx": "^4.19",
     "typescript": "^5"
