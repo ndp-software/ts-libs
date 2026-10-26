@@ -43,7 +43,7 @@
     "@typescript-eslint/parser": "^8.72.1",
     "eslint": "^10.13.0",
     "nodemon": "*",
-    "rimraf": "*",
+    "rimraf": "^6.1.3",
     "ts-node": "*",
     "typescript": "*"
   },
