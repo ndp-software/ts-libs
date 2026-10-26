@@ -39,7 +39,7 @@
   "devDependencies": {
     "@type-challenges/utils": "*",
     "@types/node": "^26.6.5",
-    "@typescript-eslint/eslint-plugin": "*",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "*",
     "eslint": "*",
     "nodemon": "*",
