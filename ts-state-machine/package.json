@@ -1,0 +1,43 @@
+{
+  "name": "@ndp-software/ts-state-machine",
+  "version": "0.1.0",
+  "description": "A typed synchronous finite-state machine for TypeScript",
+  "homepage": "https://github.com/ndp-software/ts-libs/tree/main/ts-state-machine",
+  "main": "dist/ts-state-machine.js",
+  "type": "module",
+  "types": "dist/ts-state-machine.d.ts",
+  "scripts": {
+    "test": "node --import tsx --test src/*.test.ts src/*.README.lit-md.ts",
+    "build": "rimraf dist && tsc",
+    "verify": "npm run build && npm test",
+    "prepublishOnly": "npm run verify",
+    "readme": "lit-md --test --typecheck ./src/ts-state-machine.README.lit-md.ts --out ./README.md"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ndp-software/ts-libs"
+  },
+  "keywords": [
+    "state-machine",
+    "finite-state-machine",
+    "typescript",
+    "ts"
+  ],
+  "author": "Andrew Peterson dba NDP Software",
+  "license": "MPL-2.0",
+  "files": [
+    "README.md",
+    "LICENSE",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.d.ts.map",
+    "src/ts-state-machine.ts"
+  ],
+  "devDependencies": {
+    "@ndp-software/lit-md": "^1.0.1",
+    "@types/node": "^26.6.12",
+    "rimraf": "^6.1.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

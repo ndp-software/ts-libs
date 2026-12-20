@@ -17,6 +17,10 @@ Composable retry helper.
 
 A bounded queue with pinned items and an evictable pool.
 
+# ts-state-machine
+
+A typed, synchronous finite-state machine for TypeScript.
+
 # [Grid Navigator](https://github.com/ndp-software/grid-navigator)
 
 A no-fuss accessible keyboard navigation handling for a flexible grid component.
