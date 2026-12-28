@@ -91,9 +91,9 @@ export function observeableGrip<G extends Grip<unknown>, T = GripTypeOf<G>>(grip
     set: {
       value: (newValue: T) => {
         const oldValue = grip.value as T;
-        grip.set(newValue);
+        const result = grip.set(newValue);
         observers.forEach(observer => observer(newValue, oldValue));
-        return newValue
+        return result
       }
     },
     addObserver: {

@@ -1,6 +1,6 @@
 import {describe, it as spec, mock} from "node:test";
 import assert from "node:assert/strict";
-import {observeableGrip} from "./grip";
+import {Grip, observeableGrip} from "./grip";
 import {valueGrip} from "./valueGrip";
 
 describe('observeableGrip', () => {
@@ -51,6 +51,40 @@ describe('observeableGrip', () => {
     myGrip.set('buzz')
 
     assert.equal(onChangeSpy.mock.calls.length, 3)
+  })
+  spec('returns the wrapped set result when it completes asynchronously', async () => {
+    const setResult = new Promise<string>(resolve => setTimeout(() => resolve('saved'), 5))
+    const grip = {
+      value: 'foo',
+      set: () => setResult
+    } as unknown as Grip<string>
+    const myGrip = observeableGrip(grip)
+    const onChangeSpy = mock.fn()
+    myGrip.addObserver(onChangeSpy)
+
+    const result = myGrip.set('bar')
+
+    assert.strictEqual(result, setResult)
+    assert.equal(onChangeSpy.mock.calls.length, 1)
+    assert.equal(await (result as unknown as Promise<string>), 'saved')
+  })
+  spec('returns a rejected wrapped set result and still notifies observers', async () => {
+    const error = new Error('set failed')
+    const setResult = Promise.reject<string>(error)
+    setResult.catch(() => {})
+    const grip = {
+      value: 'foo',
+      set: () => setResult
+    } as unknown as Grip<string>
+    const myGrip = observeableGrip(grip)
+    const onChangeSpy = mock.fn()
+    myGrip.addObserver(onChangeSpy)
+
+    const result = myGrip.set('bar')
+
+    assert.strictEqual(result, setResult)
+    assert.equal(onChangeSpy.mock.calls.length, 1)
+    await assert.rejects(result as unknown as Promise<string>, actual => actual === error)
   })
   spec('multiple observers', () => {
     const myGrip = observeableGrip(valueGrip<string>('foo'))
