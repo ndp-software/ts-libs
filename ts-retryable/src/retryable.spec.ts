@@ -1,8 +1,8 @@
-import {retryable} from "./retryable";
-import {asyncCycle, rejectNTimesThenResolve} from "./spec-helpers";
+import {retryable} from "./retryable.ts";
+import {asyncCycle, rejectNTimesThenResolve} from "./spec-helpers.ts";
 import assert from "node:assert";
 import {describe, afterEach, mock, it as specify} from "node:test";
-import {sleep} from "./promise";
+import {sleep} from "./promise.ts";
 
 
 describe('retryable', () => {

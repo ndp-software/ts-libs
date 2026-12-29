@@ -7,7 +7,7 @@
   "type": "module",
   "types": "dist/*.d.ts",
   "scripts": {
-    "test": "node --loader tsx --test src/*.spec.ts",
+    "test": "node --test src/*.spec.ts",
     "prepublish": "rimraf dist/* && tsc"
   },
   "repository": {

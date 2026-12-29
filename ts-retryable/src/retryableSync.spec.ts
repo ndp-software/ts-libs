@@ -1,5 +1,5 @@
-import {retryableSync} from "./retryableSync";
-import {syncCycle} from "./spec-helpers";
+import {retryableSync} from "./retryableSync.ts";
+import {syncCycle} from "./spec-helpers.ts";
 import assert from "node:assert";
 import {describe, afterEach, mock, it as specify } from "node:test";
 

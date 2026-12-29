@@ -1,4 +1,4 @@
-import {sleep} from "./promise";
+import {sleep} from "./promise.ts";
 /*
 Retries are evaluated based on which retry it is (starting at 1),
 and, if you want, the exception that was thrown.
