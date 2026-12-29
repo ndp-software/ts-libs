@@ -31,7 +31,7 @@
     "dist/*",
     "src/asAsync.ts",
     "src/withFallbackGrip.ts",
-   " src/guarded.ts",
+    " src/guarded.ts",
     "src/manualGrip.ts",
     "src/objectProp.ts",
     "src/transformGrip.ts",
@@ -46,8 +46,8 @@
     "dist/*.d.ts"
   ],
   "devDependencies": {
-    "typescript": "^4.5",
-    "@types/node": "^20",
-    "tsx": "^4.19"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.19",
+    "typescript": "^4.5"
   }
 }
