@@ -76,7 +76,7 @@ code where you need access to environment variables, using it instead of
 
 The configuration for each variable name is called "metadata", and the metadata attributes are:
 - `description` (required): a textual description of the variable
-- `type` (default "string"): `string`, `boolean` or `integer`. For booleans, only "0" or "1" or "true" or "false" are interpreted and valid.
+- `type`: `string`, `boolean` or `integer`. If omitted, a numeric default such as `0` selects integer parsing and a boolean default such as `false` selects boolean parsing. String defaults (including `"0"`) and required variables without a type use strings. For booleans, only "0" or "1" or "true" or "false" are interpreted and valid.
 - `required`: `true` or `false` 
 - `default`: a default value, if the variable is not required
 

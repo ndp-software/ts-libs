@@ -6,6 +6,38 @@ import {checkEnvironmentalVariables, configure, dotEnvExample, helpText, readEnv
 
 describe('configure', () => {
 
+  test('infers optional variable types from defaults and coerces overrides', () => {
+    const envs = configure({
+      test_workers: { required: false, description: '', default: 0 },
+      test_verbose: { required: false, description: '', default: false },
+      test_code: { required: false, description: '', default: '007' }
+    }, {validate: false})
+
+    const workers: number = envs.test_workers
+    const verbose: boolean = envs.test_verbose
+    const code: string = envs.test_code
+    assert.equal(workers, 0)
+    assert.equal(verbose, false)
+    assert.equal(code, '007')
+
+    process.env.TEST_WORKERS = '4'
+    process.env.TEST_VERBOSE = '1'
+    process.env.TEST_CODE = '012'
+    try {
+      assert.equal(envs.test_workers, 4)
+      assert.equal(envs.test_verbose, true)
+      assert.equal(envs.test_code, '012')
+
+      process.env.TEST_WORKERS = 'invalid'
+      process.env.TEST_VERBOSE = 'maybe'
+      assert.equal(envs.errors.length, 2)
+    } finally {
+      delete process.env.TEST_WORKERS
+      delete process.env.TEST_VERBOSE
+      delete process.env.TEST_CODE
+    }
+  })
+
   test('makes environment variables enumerable', () => {
     const envs = configure({
       user: {
