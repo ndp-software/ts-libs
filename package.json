@@ -1,6 +1,6 @@
 {
-  "name": "ts-playground",
-  "description": "repository to hold small Typescript projects",
+  "name": "ts-libs",
+  "description": "Repository to hold small Typescript projects",
   "version": "1.0.0",
   "keywords": [
     "ts",
