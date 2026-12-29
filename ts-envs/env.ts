@@ -1,7 +1,7 @@
 type EnvMetaDescription = {
   description: string,
 }
-type EnvMetaDefaultStringBase = EnvMetaDescription
+type EnvMetaDefaultStringBase = EnvMetaDescription & { type?: never }
 type EnvMetaStringBase = {
   type: 'string',
   valid?: (s: string) => boolean
@@ -16,23 +16,20 @@ type EnvMetaBooleanBase = {
 } & EnvMetaDescription
 
 type EnvMetadataBaseNoDefault = EnvMetaStringBase | EnvMetaIntegerBase | EnvMetaBooleanBase
-type EnvMetadataBase = EnvMetaDefaultStringBase | EnvMetadataBaseNoDefault
+type EnvMetadataBase = EnvMetaDescription & { type?: EnvMetadataBaseNoDefault['type'] }
 
 type EnvType<T extends EnvMetadataBase> =
-  T extends { type: unknown }
-    ? T['type'] extends 'integer'
-      ? number
-      : T['type'] extends 'boolean'
-        ? boolean
-        : string
-    : string
+  T extends { type: 'integer' } | { default: number } ? number :
+  T extends { type: 'boolean' } | { default: boolean } ? boolean :
+  string
 
 type RequiredMetadata<Metadata extends EnvMetadataBase> = Metadata & {
   required: true,
   default?: never
 }
 
-type OptionalMetadata<Metadata extends EnvMetadataBase> = Metadata & {
+type OptionalMetadata<Metadata extends EnvMetadataBaseNoDefault> = Omit<Metadata, 'type'> & {
+  type?: Metadata['type'],
   required: false,
   default: EnvType<Metadata>
 }
@@ -45,8 +42,7 @@ type EnvMetadata =
   RequiredMetadata<EnvMetaStringBase> |
   OptionalMetadata<EnvMetaIntegerBase> |
   OptionalMetadata<EnvMetaBooleanBase> |
-  OptionalMetadata<EnvMetaStringBase> |
-  OptionalMetadata<EnvMetaDefaultStringBase>
+  OptionalMetadata<EnvMetaStringBase>
 
 export type EnvsConfiguration = Record<string, EnvMetadata>
 
@@ -193,9 +189,10 @@ export function readEnv<T extends EnvMetadata>(jsKey: string, meta: T): EnvType<
     else
       throw Error(`Missing environment variable "${name}"\nDescription: ${meta.description}`)
 
-  const typ = (meta as EnvMetadataBaseNoDefault).type;
+  const typ = meta.type ?? typeof meta.default;
 
   switch (typ) {
+    case 'number':
     case 'integer': {
       const value = parseInt(rawValue)
 
