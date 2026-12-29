@@ -1,7 +1,7 @@
 import {test, describe, mock} from 'node:test'
 import assert from 'node:assert/strict'
 
-import {checkEnvironmentalVariables, configure, dotEnvExample, helpText, readEnv} from '../env'
+import {checkEnvironmentalVariables, configure, dotEnvExample, helpText, readEnv} from '../env.mts'
 
 
 describe('configure', () => {
